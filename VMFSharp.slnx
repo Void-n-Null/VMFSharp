@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="VMFSharp.Generators/VMFSharp.Generators.csproj" />
+  <Project Path="VMFSharp.Playground/VMFSharp.Playground.csproj" />
+  <Project Path="VMFSharp.Tests/VMFSharp.Tests.csproj" />
+  <Project Path="VMFSharp/VMFSharp.csproj" />
+</Solution>
