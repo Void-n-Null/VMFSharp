@@ -301,6 +301,7 @@ public class EntityGenerator
         sb.AppendLine("// Auto-generated from FGD file");
         sb.AppendLine("using System.Numerics;");
         sb.AppendLine("using System.Text;");
+        sb.AppendLine("using VMFSharp;");
         sb.AppendLine();
         sb.AppendLine("namespace VMFSharp.Entities;");
         sb.AppendLine();
@@ -327,10 +328,10 @@ public class EntityGenerator
         var allProps = entity.AllProperties.ToList();
         var writtenProps = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         
-        // Skip common properties that are in base class
+        // Skip common properties that are in base class or handled separately
         var skipProps = new HashSet<string>(StringComparer.OrdinalIgnoreCase) 
         { 
-            "origin", "angles", "targetname", "classname" 
+            "origin", "angles", "targetname", "classname", "spawnflags"
         };
 
         foreach (var prop in allProps)
@@ -466,6 +467,9 @@ public class EntityGenerator
                 case "float":
                     sb.AppendLine($"        WriteProperty(sb, indent, \"{prop.Name}\", {propName}{defaultVal});");
                     break;
+                case "color255":
+                    sb.AppendLine($"        WriteProperty(sb, indent, \"{prop.Name}\", {propName}.ToVmfString());");
+                    break;
                 case "string":
                 case "target_destination":
                 case "target_source":
@@ -513,6 +517,9 @@ public class EntityGenerator
                     floatDefault = floatDefault.TrimEnd(';') + "f;";
                 return ("float", floatDefault);
 
+            case "color255":
+                return ("SourceColor", GetColorDefaultValue(prop));
+
             case "string":
             case "target_destination":
             case "target_source":
@@ -530,15 +537,52 @@ public class EntityGenerator
         }
     }
 
+    private string GetColorDefaultValue(FgdProperty prop)
+    {
+        if (string.IsNullOrEmpty(prop.DefaultValue))
+            return " = SourceColor.White();";
+
+        var parts = prop.DefaultValue.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length < 3)
+            return " = SourceColor.White();";
+
+        var r = parts[0];
+        var g = parts[1];
+        var b = parts[2];
+
+        // Check for HDR default (-1 -1 -1 scale)
+        if (r == "-1" && g == "-1" && b == "-1")
+        {
+            var scale = parts.Length >= 4 ? parts[3] : "1";
+            return $" = new SourceColor(255, 255, 255, {scale}); // HDR: use base color";
+        }
+
+        if (parts.Length >= 4)
+        {
+            var brightness = parts[3];
+            return $" = new SourceColor({r}, {g}, {b}, {brightness});";
+        }
+        else
+        {
+            return $" = new SourceColor({r}, {g}, {b});";
+        }
+    }
+
     private string GetDefaultValue(FgdProperty prop, string? fallback)
     {
         if (string.IsNullOrEmpty(prop.DefaultValue))
             return fallback != null ? $" = {fallback};" : "";
 
-        // Handle string defaults
+        // Handle string defaults - any type that's a string needs quoted default
         if (prop.Type == "string" || prop.Type == "target_destination" || 
             prop.Type == "target_source" || prop.Type == "sound" ||
             prop.Type == "studio" || prop.Type == "material" || prop.Type == "filterclass")
+        {
+            return $" = \"{prop.DefaultValue}\";";
+        }
+
+        // Check if value contains spaces (like color values) - these need to be strings
+        if (prop.DefaultValue.Contains(' '))
         {
             return $" = \"{prop.DefaultValue}\";";
         }

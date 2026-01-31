@@ -120,14 +120,48 @@ public class FgdParser
 
         var baseClass = new FgdBaseClass();
 
-        // Parse optional parameters like base(X, Y)
+        // Parse options like base(X, Y), color(...) before the = sign
+        while (pos < content.Length && content[pos] != '=' && content[pos] != '[')
+        {
+            var optionName = ReadWord(content, ref pos);
+            if (string.IsNullOrEmpty(optionName)) break;
+
+            SkipWhitespace(content, ref pos);
+            if (pos < content.Length && content[pos] == '(')
+            {
+                pos++;
+                var optionValue = ReadUntil(content, ref pos, ')');
+                pos++; // skip )
+
+                // Handle base class inheritance for @BaseClass
+                if (optionName.Equals("base", StringComparison.OrdinalIgnoreCase))
+                {
+                    baseClass.InheritsFrom.AddRange(optionValue.Split(',').Select(s => s.Trim()));
+                }
+            }
+            SkipWhitespace(content, ref pos);
+        }
+
+        // Get the class name after '='
         if (pos < content.Length && content[pos] == '=')
         {
             pos++;
             baseClass.Name = ReadWord(content, ref pos);
         }
 
-        // Skip to the body
+        // Skip optional description after ':'
+        SkipWhitespace(content, ref pos);
+        if (pos < content.Length && content[pos] == ':')
+        {
+            pos++;
+            SkipWhitespace(content, ref pos);
+            if (pos < content.Length && content[pos] == '"')
+            {
+                ReadQuotedString(content, ref pos);
+            }
+        }
+
+        // Parse the body
         SkipWhitespace(content, ref pos);
         if (pos < content.Length && content[pos] == '[')
         {
@@ -500,10 +534,66 @@ public class FgdParser
 
     private void ResolveInheritance(FgdFile fgd)
     {
+        // First resolve base class to base class inheritance
+        foreach (var baseClass in fgd.BaseClasses.Values)
+        {
+            var visited = new HashSet<string>();
+            ResolveBaseClassInheritance(fgd, baseClass, visited);
+        }
+
+        // Then resolve entity to base class inheritance
         foreach (var entity in fgd.EntityClasses.Values)
         {
             var visited = new HashSet<string>();
             ResolveEntityInheritance(fgd, entity, visited);
+        }
+    }
+
+    private void ResolveBaseClassInheritance(FgdFile fgd, FgdBaseClass baseClass, HashSet<string> visited)
+    {
+        foreach (var parentName in baseClass.InheritsFrom)
+        {
+            if (visited.Contains(parentName)) continue;
+            visited.Add(parentName);
+
+            if (fgd.BaseClasses.TryGetValue(parentName, out var parentClass))
+            {
+                // Recursively resolve parent's inheritance first
+                ResolveBaseClassInheritance(fgd, parentClass, visited);
+
+                // Copy properties from parent that don't already exist
+                foreach (var prop in parentClass.Properties)
+                {
+                    if (!baseClass.Properties.Any(p => p.Name.Equals(prop.Name, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        baseClass.Properties.Add(prop);
+                    }
+                }
+
+                foreach (var input in parentClass.Inputs)
+                {
+                    if (!baseClass.Inputs.Any(i => i.Name.Equals(input.Name, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        baseClass.Inputs.Add(input);
+                    }
+                }
+
+                foreach (var output in parentClass.Outputs)
+                {
+                    if (!baseClass.Outputs.Any(o => o.Name.Equals(output.Name, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        baseClass.Outputs.Add(output);
+                    }
+                }
+
+                foreach (var flag in parentClass.SpawnFlags)
+                {
+                    if (!baseClass.SpawnFlags.Any(f => f.Bit == flag.Bit))
+                    {
+                        baseClass.SpawnFlags.Add(flag);
+                    }
+                }
+            }
         }
     }
 
@@ -519,7 +609,8 @@ public class FgdParser
                 // Copy properties that don't already exist
                 foreach (var prop in baseClass.Properties)
                 {
-                    if (!entity.Properties.Any(p => p.Name.Equals(prop.Name, StringComparison.OrdinalIgnoreCase)))
+                    if (!entity.Properties.Any(p => p.Name.Equals(prop.Name, StringComparison.OrdinalIgnoreCase)) &&
+                        !entity.InheritedProperties.Any(p => p.Name.Equals(prop.Name, StringComparison.OrdinalIgnoreCase)))
                     {
                         entity.InheritedProperties.Add(prop);
                     }
@@ -564,6 +655,7 @@ public class FgdFile
 public class FgdBaseClass
 {
     public string Name { get; set; } = "";
+    public List<string> InheritsFrom { get; } = new();
     public List<FgdProperty> Properties { get; } = new();
     public List<FgdInput> Inputs { get; } = new();
     public List<FgdOutput> Outputs { get; } = new();
