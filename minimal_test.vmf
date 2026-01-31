@@ -1,0 +1,50 @@
+world
+{
+	"classname" "worldspawn"
+	"skyname" "sky_hydro_01"
+	solid
+	{
+		side
+		{
+			"plane" "(-192 192 0) (192 192 0) (192 -192 0)"
+			"material" "DEV/DEV_MEASUREGENERIC01"
+			"uaxis" "[1 0 0 0] 0.25"
+			"vaxis" "[0 -1 0 0] 0.25"
+		}
+		side
+		{
+			"plane" "(-192 -192 -64) (192 -192 -64) (192 192 -64)"
+			"material" "DEV/DEV_MEASUREGENERIC01"
+			"uaxis" "[1 0 0 0] 0.25"
+			"vaxis" "[0 -1 0 0] 0.25"
+		}
+		side
+		{
+			"plane" "(-192 192 0) (-192 -192 0) (-192 -192 -64)"
+			"material" "DEV/DEV_MEASUREGENERIC01"
+			"uaxis" "[0 1 0 0] 0.25"
+			"vaxis" "[0 0 -1 0] 0.25"
+		}
+		side
+		{
+			"plane" "(192 192 -64) (192 -192 -64) (192 -192 0)"
+			"material" "DEV/DEV_MEASUREGENERIC01"
+			"uaxis" "[0 1 0 0] 0.25"
+			"vaxis" "[0 0 -1 0] 0.25"
+		}
+		side
+		{
+			"plane" "(192 192 0) (-192 192 0) (-192 192 -64)"
+			"material" "DEV/DEV_MEASUREGENERIC01"
+			"uaxis" "[1 0 0 0] 0.25"
+			"vaxis" "[0 0 -1 0] 0.25"
+		}
+		side
+		{
+			"plane" "(192 -192 -64) (-192 -192 -64) (-192 -192 0)"
+			"material" "DEV/DEV_MEASUREGENERIC01"
+			"uaxis" "[1 0 0 0] 0.25"
+			"vaxis" "[0 0 -1 0] 0.25"
+		}
+	}
+}

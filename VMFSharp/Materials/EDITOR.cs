@@ -1,0 +1,96 @@
+// Auto-generated from tf2_misc_dir.vpk
+namespace VMFSharp.Materials;
+
+public static partial class Mat
+{
+    public static class EDITOR
+    {
+        public const string AiGoalFollow = "EDITOR/AI_GOAL_FOLLOW";
+        public const string AiGoalLead = "EDITOR/AI_GOAL_LEAD";
+        public const string AiGoalPolice = "EDITOR/AI_GOAL_POLICE";
+        public const string AiGoalStandoff = "EDITOR/AI_GOAL_STANDOFF";
+        public const string AiRelationship = "EDITOR/AI_RELATIONSHIP";
+        public const string AiSound = "EDITOR/AI_SOUND";
+        public const string AirNode = "EDITOR/AIR_NODE";
+        public const string AirNodeHint = "EDITOR/AIR_NODE_HINT";
+        public const string AiscriptedSchedule = "EDITOR/AISCRIPTED_SCHEDULE";
+        public const string AmbientGeneric = "EDITOR/AMBIENT_GENERIC";
+        public const string AssaultPoint = "EDITOR/ASSAULT_POINT";
+        public const string AssaultRally = "EDITOR/ASSAULT_RALLY";
+        public const string AxisHelper = "EDITOR/AXIS_HELPER";
+        public const string Basealphaenvmapmaskicon = "EDITOR/BASEALPHAENVMAPMASKICON";
+        public const string Bullseye = "EDITOR/BULLSEYE";
+        public const string ChoreoScene = "EDITOR/CHOREO_SCENE";
+        public const string ClimbNode = "EDITOR/CLIMB_NODE";
+        public const string Cordon = "EDITOR/CORDON";
+        public const string EnvCubemap = "EDITOR/ENV_CUBEMAP";
+        public const string EnvExplosion = "EDITOR/ENV_EXPLOSION";
+        public const string EnvFade = "EDITOR/ENV_FADE";
+        public const string EnvFire = "EDITOR/ENV_FIRE";
+        public const string EnvFiresource = "EDITOR/ENV_FIRESOURCE";
+        public const string EnvMicrophone = "EDITOR/ENV_MICROPHONE";
+        public const string EnvParticles = "EDITOR/ENV_PARTICLES";
+        public const string EnvPhysexplosion = "EDITOR/ENV_PHYSEXPLOSION";
+        public const string EnvShake = "EDITOR/ENV_SHAKE";
+        public const string EnvShooter = "EDITOR/ENV_SHOOTER";
+        public const string EnvSoundscape = "EDITOR/ENV_SOUNDSCAPE";
+        public const string EnvSpark = "EDITOR/ENV_SPARK";
+        public const string EnvWind = "EDITOR/ENV_WIND";
+        public const string Erroricon = "EDITOR/ERRORICON";
+        public const string FilterClass = "EDITOR/FILTER_CLASS";
+        public const string FilterMultiple = "EDITOR/FILTER_MULTIPLE";
+        public const string FilterName = "EDITOR/FILTER_NAME";
+        public const string Flat = "EDITOR/FLAT";
+        public const string Flatdecal = "EDITOR/FLATDECAL";
+        public const string FogController = "EDITOR/FOG_CONTROLLER";
+        public const string GameEnd = "EDITOR/GAME_END";
+        public const string GameText = "EDITOR/GAME_TEXT";
+        public const string Gibshooter = "EDITOR/GIBSHOOTER";
+        public const string Gizmoaxis = "EDITOR/GIZMOAXIS";
+        public const string Gizmorotatehandle = "EDITOR/GIZMOROTATEHANDLE";
+        public const string Gizmoscalehandle = "EDITOR/GIZMOSCALEHANDLE";
+        public const string Gizmotranslatehandle = "EDITOR/GIZMOTRANSLATEHANDLE";
+        public const string Gray = "EDITOR/GRAY";
+        public const string GroundNode = "EDITOR/GROUND_NODE";
+        public const string GroundNodeHint = "EDITOR/GROUND_NODE_HINT";
+        public const string InfoLandmark = "EDITOR/INFO_LANDMARK";
+        public const string InfoLighting = "EDITOR/INFO_LIGHTING";
+        public const string InfoTarget = "EDITOR/INFO_TARGET";
+        public const string Light = "EDITOR/LIGHT";
+        public const string LightEnv = "EDITOR/LIGHT_ENV";
+        public const string Lightmapgrid = "EDITOR/LIGHTMAPGRID";
+        public const string Lightmapgriddecal = "EDITOR/LIGHTMAPGRIDDECAL";
+        public const string LogicAuto = "EDITOR/LOGIC_AUTO";
+        public const string LogicBranch = "EDITOR/LOGIC_BRANCH";
+        public const string LogicCase = "EDITOR/LOGIC_CASE";
+        public const string LogicCompare = "EDITOR/LOGIC_COMPARE";
+        public const string LogicMulticompare = "EDITOR/LOGIC_MULTICOMPARE";
+        public const string LogicRelay = "EDITOR/LOGIC_RELAY";
+        public const string LogicTimer = "EDITOR/LOGIC_TIMER";
+        public const string MathCounter = "EDITOR/MATH_COUNTER";
+        public const string MultiManager = "EDITOR/MULTI_MANAGER";
+        public const string Multisource = "EDITOR/MULTISOURCE";
+        public const string NodeHint = "EDITOR/NODE_HINT";
+        public const string NpcMaker = "EDITOR/NPC_MAKER";
+        public const string Obsolete = "EDITOR/OBSOLETE";
+        public const string Opaqueicon = "EDITOR/OPAQUEICON";
+        public const string Orange = "EDITOR/ORANGE";
+        public const string PasstimeBallSpawner = "EDITOR/PASSTIME_BALL_SPAWNER";
+        public const string PasstimeMaster = "EDITOR/PASSTIME_MASTER";
+        public const string PhysBallsocket = "EDITOR/PHYS_BALLSOCKET";
+        public const string ScriptedSentence = "EDITOR/SCRIPTED_SENTENCE";
+        public const string Selectionoverlay = "EDITOR/SELECTIONOVERLAY";
+        public const string Selfillumicon = "EDITOR/SELFILLUMICON";
+        public const string ShadowControl = "EDITOR/SHADOW_CONTROL";
+        public const string TanktrainAi = "EDITOR/TANKTRAIN_AI";
+        public const string TanktrainAitarget = "EDITOR/TANKTRAIN_AITARGET";
+        public const string Translucentflat = "EDITOR/TRANSLUCENTFLAT";
+        public const string Translucentflatdecal = "EDITOR/TRANSLUCENTFLATDECAL";
+        public const string Translucenticon = "EDITOR/TRANSLUCENTICON";
+        public const string Translucentlightmap = "EDITOR/TRANSLUCENTLIGHTMAP";
+        public const string TriggerRelay = "EDITOR/TRIGGER_RELAY";
+        public const string Vertexcolor = "EDITOR/VERTEXCOLOR";
+        public const string Waterlodcontrol = "EDITOR/WATERLODCONTROL";
+        public const string Wireframe = "EDITOR/WIREFRAME";
+    }
+}

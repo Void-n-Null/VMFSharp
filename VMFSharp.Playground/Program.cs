@@ -1,7 +1,8 @@
 ﻿using VMFSharp;
+using VMFSharp.Materials;
 
 var map = new Map();
 
 // mess around here
 
-Console.WriteLine(map.ToVmf());
+Console.WriteLine(Mat.BRICK.Brickwall001);
